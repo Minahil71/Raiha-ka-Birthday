@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Magic Portal</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #2b003d, #000010);
+    overflow: hidden;
+}
+
+/* stars */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveStars 60s linear infinite;
+    opacity: 0.25;
+}
+
+@keyframes moveStars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1000px); }
+}
+
+/* card */
+.card {
+    width: 340px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 25px rgba(255,0,255,0.3);
+    animation: float 4s ease-in-out infinite;
+    position: relative;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    font-size: 20px;
+    text-shadow: 0 0 10px #ff4dff;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 12px;
+    text-align: center;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    box-shadow: 0 0 15px #ff4dff;
+    transform: scale(1.05);
+}
+
+/* button */
+button {
+    margin-top: 10px;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #ff00cc, #3333ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff00cc;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px cyan;
+}
+
+/* error */
+.error {
+    color: red;
+    font-size: 12px;
+    margin-top: 10px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎀 Birthday Magic Portal 🎀</h1>
+    <p>Enter magical details ✨</p>
+
+    <input id="username" placeholder="Enter Name">
+    <input id="password" type="password" placeholder="Enter Password">
+
+    <button onclick="checkLogin()">✨ Enter Magic World ✨</button>
+
+    <p class="error" id="error">⚠ Wrong Name or Password</p>
+</div>
+
+<script>
+function checkLogin(){
+
+let user = document.getElementById("username").value;
+let pass = document.getElementById("password").value;
+
+/* 🔐 UPDATED CREDENTIALS */
+if(
+    user === "RAIHA_BAKHT" &&
+    pass === "piyari_cute_sweet_dost_minahil"
+){
+
+// redirect to home page
+window.location.href = "home.html";
+
+}else{
+
+document.getElementById("error").style.display = "block";
+
+}
+}
+</script>
+
+</body>
+</html>
